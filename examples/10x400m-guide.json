@@ -1,0 +1,69 @@
+{
+  "type": "sequence",
+  "name": "10 x 400 m",
+  "description": "10x400m mit 75s Trabpause. Ein- und Auslaufen per Laptaste, ohne Ziele.",
+  "shortDescription": "10x400m Intervalle",
+  "owner": "Self",
+  "url": "https://example.com/10x400m",
+  "usage": "workout",
+  "steps": [
+    {
+      "type": "fields",
+      "title": "Einlaufen",
+      "fields": [
+        { "type": "pace", "title": "Pace" },
+        { "type": "heartRate", "title": "HR" },
+        { "type": "text", "value": "Einlaufen - Lap = Start" }
+      ],
+      "transitions": [
+        { "condition": { "type": "manualLap" } }
+      ]
+    },
+    {
+      "type": "repeat",
+      "times": 10,
+      "steps": [
+        {
+          "type": "fields",
+          "title": "Intervall",
+          "createManualLap": true,
+          "fields": [
+            { "type": "stepDistanceCountdown", "value": 400.0, "title": "Remain" },
+            { "type": "pace", "title": "Pace" },
+            { "type": "pace", "window": "manualLap", "aggregate": "average", "title": "Lap Avg" },
+            { "type": "heartRate", "title": "HR" }
+          ],
+          "transitions": [
+            { "condition": { "type": "stepDistance", "value": 400.0 } }
+          ]
+        },
+        {
+          "type": "fields",
+          "title": "Pause",
+          "createManualLap": true,
+          "fields": [
+            { "type": "stepDurationCountdown", "value": 75.0, "title": "Remain" },
+            { "type": "pace", "title": "Pace" },
+            { "type": "pace", "window": "manualLap", "aggregate": "average", "title": "Lap Avg" },
+            { "type": "heartRate", "title": "HR" }
+          ],
+          "transitions": [
+            { "condition": { "type": "stepDuration", "value": 75.0 } }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "fields",
+      "title": "Auslaufen",
+      "fields": [
+        { "type": "pace", "title": "Pace" },
+        { "type": "heartRate", "title": "HR" },
+        { "type": "text", "value": "Auslaufen - Lap = Ende" }
+      ],
+      "transitions": [
+        { "condition": { "type": "manualLap" } }
+      ]
+    }
+  ]
+}
